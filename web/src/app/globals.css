@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+ * HungerLearn visual identity, derived from HungerStation (hungerstation.com logo SVG and
+ * theme-color): brown #5E2D20 / deep brown #471C09 wordmark, yellow #FFD700 / #FBEF00.
+ * Light only: warm near-white page, white cards, pale-yellow secondary surfaces. Brown is
+ * ink and brand, never a background block. Status never relies on red/yellow/green alone:
+ * every state carries a text label and an icon.
+ */
+:root {
+  color-scheme: light;
+  --bg: #fffcf3;
+  --surface: #ffffff;
+  --surface-2: #fff6d6;
+  --ink: #471c09;
+  --ink-soft: #7a4a3a;
+  --line: #f0e4c4;
+  --brand: #5e2d20;
+  --accent: #ffd700;
+  --accent-strong: #f5c400;
+  --on-accent: #471c09;
+  --ember: #b23c0b;
+  --ember-bg: #fde6d8;
+  --focus: #5e2d20;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-ember: var(--ember);
+  --color-ember-bg: var(--ember-bg);
+  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-naskh), serif;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Numbers are always monospace with tabular figures. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quoted source text (clauses) uses the serif Naskh face. */
+.source-quote {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+/* Panels slide in from the inline-end side: from the right in LTR, mirrored to the left in RTL. */
+@keyframes panel-slide-in {
+  from { transform: translateX(var(--panel-slide-from)) scale(0.98); opacity: 0; }
+  to { transform: translateX(0) scale(1); opacity: 1; }
+}
+.panel-enter {
+  --panel-slide-from: 24px;
+  animation: panel-slide-in 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.panel-enter:dir(rtl) {
+  --panel-slide-from: -24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter { animation: none; }
+  * { transition: none !important; }
+}
